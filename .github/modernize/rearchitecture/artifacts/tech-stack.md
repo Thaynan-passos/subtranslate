@@ -4,7 +4,7 @@
 
 - Plataforma: Android nativo; código de produção Kotlin.
 - Gradle Wrapper: **9.6.0** (`gradle/wrapper/gradle-wrapper.properties`).
-- Android Gradle Plugin: **9.4.1**.
+- Android Gradle Plugin: **9.5.1**.
 - Kotlin: **2.2.10**; plugin Kotlin Compose na mesma versão.
 - KSP: **2.3.6**.
 - Android SDK: `compileSdk` **36.1**, `targetSdk` **36**, `minSdk` **26**.

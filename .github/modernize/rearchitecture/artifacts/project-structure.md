@@ -6,7 +6,7 @@ Aplicativo Android nativo (mobile), em um único módulo Gradle (`:app`). Não �
 
 ## Módulos, pacotes e camadas
 
-Há **50 arquivos Kotlin de produção** em `app/src/main/java`, organizados em pacotes dentro do módulo `:app`:
+Há **55 arquivos Kotlin de produção** em `app/src/main/java`, organizados em pacotes dentro do módulo `:app`:
 
 | Pacote | Arquivos | Responsabilidade |
 |---|---:|---|

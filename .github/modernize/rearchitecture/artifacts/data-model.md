@@ -1,6 +1,6 @@
 # Modelo de dados atual
 
-O armazenamento persistente local usa Room em `subtranslate_database`, schema version **1**, com export de schema habilitado. O schema exportado está em `app/schemas/com.example.data.local.SubTranslateDatabase/1.json`. Preferências ficam em DataStore separado; não foi observado banco remoto.
+O armazenamento persistente local usa Room em `subtranslate_database`, schema version **2**, com export de schema habilitado. Os schemas exportados estão em `app/schemas/com.example.data.local.SubTranslateDatabase/1.json` e `2.json`. Preferências ficam em DataStore separado; não foi observado banco remoto.
 
 ## Entidades Room
 
@@ -23,6 +23,7 @@ Chave primária `id` (`Long`, autogerada). Colunas e defaults declarados:
 | `errorMessage` | String nullable | null |
 | `createdAt` | Long | epoch millis atual |
 | `roiLeft`, `roiTop`, `roiRight`, `roiBottom` | Float | 0.05, 0.70, 0.95, 0.95 |
+| `captureSource` | String | `OCR_VISUAL` |
 
 O schema Room declara `TEXT` para strings, `INTEGER` para inteiros/longs e `REAL` para floats. Não há conversores de enum: `outputMode` e `status` são persistidos como nomes string.
 
@@ -74,8 +75,12 @@ DataStore Preferences usa o nome `subtranslate_settings`. As chaves e defaults e
 | `translation_engine` | String | `gemini` |
 | `gemini_api_key` | String | vazio |
 | `gemini_model` | String | `gemini-2.5-flash` |
+| `enable_high_contrast_ocr` | Boolean | true |
+| `enable_otsu_ocr` | Boolean | true |
+| `enable_full_frame_fallback_ocr` | Boolean | true |
+| `auto_fallback_to_mlkit` | Boolean | true |
 
-`max_chars_per_line` é limitado a 20–80; duração mínima é limitada a 100–5000 ms; similaridade é limitada a 0.50–0.98. O `AppSettings` usado como valor inicial fora do DataStore declara `textSimilarityThreshold = 0.80`, enquanto o valor de leitura inicial do repositório é 0.85.
+`max_chars_per_line` é limitado a 20–80; duração mínima é limitada a 100–5000 ms; similaridade é limitada a 0.50–0.98. Tanto `AppSettings` quanto o fallback efetivo do repositório usam `textSimilarityThreshold = 0.80`.
 
 ## Relações e operações transacionais
 
