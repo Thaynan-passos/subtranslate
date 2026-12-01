@@ -280,22 +280,24 @@ class AuditFixesUnitTest {
     }
 
     @Test
-    fun smartHybridTranslator_downloadModelIfNeededDoesNotBlockOnSlowFallback() = runBlocking {
-        val downloadGate = CompletableDeferred<Boolean>()
-        val mlKit = ConfigurableTranslator("MLKit", onDownload = { downloadGate.await() })
-        val gemini = ConfigurableTranslator("Gemini")
-        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
-        val hybrid = SmartHybridTranslator(
-            mlKit,
-            gemini,
-            settingsProvider = { AppSettings(translationEngine = "gemini", geminiApiKey = "k", autoFallbackToMlKit = true) },
-            backgroundScope = scope
-        )
+    fun smartHybridTranslator_downloadModelIfNeededDoesNotBlockOnSlowFallback() {
+        runBlocking {
+            val downloadGate = CompletableDeferred<Boolean>()
+            val mlKit = ConfigurableTranslator("MLKit", onDownload = { downloadGate.await() })
+            val gemini = ConfigurableTranslator("Gemini")
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+            val hybrid = SmartHybridTranslator(
+                mlKit,
+                gemini,
+                settingsProvider = { AppSettings(translationEngine = "gemini", geminiApiKey = "k", autoFallbackToMlKit = true) },
+                backgroundScope = scope
+            )
 
-        // Deve retornar true imediatamente sem aguardar o gate do download do ML Kit
-        val ok = hybrid.downloadModelIfNeeded("en", "pt")
-        assertTrue(ok)
-        downloadGate.complete(true)
+            // Deve retornar true imediatamente sem aguardar o gate do download do ML Kit
+            val ok = hybrid.downloadModelIfNeeded("en", "pt")
+            assertTrue(ok)
+            downloadGate.complete(true)
+        }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

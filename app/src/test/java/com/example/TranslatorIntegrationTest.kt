@@ -134,24 +134,26 @@ class TranslatorIntegrationTest {
     }
 
     @Test(expected = CancellationException::class)
-    fun smartHybridTranslator_propagatesCancellationExceptionWithoutFallback() = runBlocking {
-        val mlKit = FakeTranslator("MLKit") { "Fallback MLKit: $it" }
-        val cancellingGemini = FakeTranslator("Gemini") {
-            throw CancellationException("Cancelado pelo usuário")
-        }
-
-        val hybrid = SmartHybridTranslator(
-            mlKitTranslator = mlKit,
-            geminiTranslator = cancellingGemini,
-            settingsProvider = {
-                AppSettings(
-                    translationEngine = "gemini",
-                    geminiApiKey = "fake-api-key"
-                )
+    fun smartHybridTranslator_propagatesCancellationExceptionWithoutFallback() {
+        runBlocking {
+            val mlKit = FakeTranslator("MLKit") { "Fallback MLKit: $it" }
+            val cancellingGemini = FakeTranslator("Gemini") {
+                throw CancellationException("Cancelado pelo usuário")
             }
-        )
 
-        // Deve propagar a CancellationException e NÃO engolir o cancelamento chamando o ML Kit
-        hybrid.translate("Cancelling...", "en", "pt")
+            val hybrid = SmartHybridTranslator(
+                mlKitTranslator = mlKit,
+                geminiTranslator = cancellingGemini,
+                settingsProvider = {
+                    AppSettings(
+                        translationEngine = "gemini",
+                        geminiApiKey = "fake-api-key"
+                    )
+                }
+            )
+
+            // Deve propagar a CancellationException e NÃO engolir o cancelamento chamando o ML Kit
+            hybrid.translate("Cancelling...", "en", "pt")
+        }
     }
 }

@@ -60,7 +60,29 @@ ksp {
   arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+val robolectricDeps by configurations.creating {
+  isCanBeConsumed = false
+  isCanBeResolved = true
+}
+
+val robolectricDepsDir = layout.buildDirectory.dir("robolectric-deps")
+
+val copyRobolectricDeps by tasks.registering(Sync::class) {
+  from(robolectricDeps)
+  into(robolectricDepsDir)
+}
+
+tasks.withType<Test>().configureEach {
+  dependsOn(copyRobolectricDeps)
+  val depsDirPath = robolectricDepsDir.map { it.asFile.absolutePath }
+  doFirst {
+    systemProperty("robolectric.dependency.dir", depsDirPath.get())
+    systemProperty("robolectric.offline", "true")
+  }
+}
+
 dependencies {
+  robolectricDeps(libs.robolectric.android.all.instrumented)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material.icons.core)

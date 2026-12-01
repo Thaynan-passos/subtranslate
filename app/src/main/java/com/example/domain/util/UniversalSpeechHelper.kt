@@ -28,10 +28,9 @@ object UniversalSpeechHelper {
     fun isExpressivePunctuation(text: String): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return false
-        // Contém reticências
-        if (trimmed.contains("...") || trimmed.contains("…")) return true
-        // Sequência de 2 ou mais pontuações expressivas (ex: "?!", "!!", "---", "--")
-        return trimmed.matches(Regex("^[.!?…—–\\-~]+$")) && trimmed.length >= 2
+        // Apenas sinais de pontuação expressiva (ex: "…", "...", "?!", "!!", "---", "--")
+        val isOnlyExpressiveMarks = trimmed.matches(Regex("^[.!?…—–\\-~]+$"))
+        return isOnlyExpressiveMarks && (trimmed.length >= 2 || trimmed.contains("…"))
     }
 
     /**
