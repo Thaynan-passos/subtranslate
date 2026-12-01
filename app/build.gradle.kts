@@ -60,14 +60,14 @@ ksp {
   arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-val robolectricDeps by configurations.creating {
+val robolectricDeps = configurations.create("robolectricDeps") {
   isCanBeConsumed = false
   isCanBeResolved = true
 }
 
 val robolectricDepsDir = layout.buildDirectory.dir("robolectric-deps")
 
-val copyRobolectricDeps by tasks.registering(Sync::class) {
+val copyRobolectricDeps = tasks.register<Sync>("copyRobolectricDeps") {
   from(robolectricDeps)
   into(robolectricDepsDir)
 }
